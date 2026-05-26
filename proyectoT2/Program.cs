@@ -30,4 +30,39 @@ class Program
             }
         }
     }
+    static void CalcularEstadisticas(double[] arregloNotas, ref double promedio, ref double max, ref double min)
+    {
+        double sumaTotal = 0;
+        max = -1; 
+        min = 21; 
+
+        for (int i = 0; i < arregloNotas.Length; i++)
+        {
+            sumaTotal = sumaTotal + arregloNotas[i];
+
+            if (arregloNotas[i] > max)
+            {
+                max = arregloNotas[i];
+            }
+            if (arregloNotas[i] < min)
+            {
+                min = arregloNotas[i];
+            }
+        }
+        promedio = sumaTotal / arregloNotas.Length;
+    }
+
+    // Función por valor (determina si aprobó o no)
+    static int VerificarAprobado(double unaNota)
+    {
+        if (unaNota >= 12)
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
 }
